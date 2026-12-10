@@ -27,10 +27,8 @@ body {
   margin: 0;
   overflow-x: hidden;
   color: var(--ink);
-  background:
-    radial-gradient(circle at 12% 18%, rgba(255, 201, 40, 0.23), transparent 28rem),
-    radial-gradient(circle at 89% 62%, rgba(255, 101, 54, 0.15), transparent 30rem),
-    linear-gradient(145deg, #fffdf5 0%, #fff5dd 100%);
+  padding: 28px 0;
+  background: #292722;
   font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", "Noto Sans JP", system-ui, sans-serif;
 }
 
@@ -64,9 +62,18 @@ button {
 }
 
 .app-shell {
-  width: min(1120px, calc(100% - 40px));
+  width: min(820px, calc(100% - 40px));
+  min-height: 1024px;
   margin: 0 auto;
-  padding: max(18px, env(safe-area-inset-top)) 0 42px;
+  padding: max(24px, env(safe-area-inset-top)) 38px 48px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.72);
+  border-radius: 44px;
+  background:
+    radial-gradient(circle at 12% 18%, rgba(255, 201, 40, 0.23), transparent 28rem),
+    radial-gradient(circle at 89% 62%, rgba(255, 101, 54, 0.15), transparent 30rem),
+    linear-gradient(145deg, #fffdf5 0%, #fff5dd 100%);
+  box-shadow: 0 34px 100px rgba(0, 0, 0, 0.34);
 }
 
 .site-header {
@@ -521,10 +528,8 @@ button {
 
 .result-card {
   position: relative;
-  display: grid;
-  grid-template-columns: minmax(270px, 0.9fr) minmax(280px, 1fr);
-  align-items: center;
-  width: min(860px, 100%);
+  display: block;
+  width: min(640px, 100%);
   max-height: calc(100vh - 36px);
   max-height: calc(100dvh - 36px);
   overflow: hidden auto;
@@ -560,8 +565,8 @@ button {
 .result-rays {
   position: absolute;
   z-index: 0;
-  top: 50%;
-  left: 26%;
+  top: 240px;
+  left: 50%;
   width: 650px;
   height: 650px;
   background: repeating-conic-gradient(from 2deg, rgba(255,201,40,0.2) 0 8deg, transparent 8deg 18deg);
@@ -579,8 +584,8 @@ button {
 .result-ball-wrap {
   display: grid;
   place-items: center;
-  min-height: 430px;
-  padding: 54px 20px;
+  min-height: 380px;
+  padding: 58px 20px 18px;
 }
 
 .result-ball {
@@ -589,7 +594,7 @@ button {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  width: min(330px, 73vw);
+  width: min(310px, 68vw);
   aspect-ratio: 1;
   border: 6px solid #a72d15;
   border-radius: 50%;
@@ -659,12 +664,13 @@ button {
 }
 
 .result-copy {
-  padding: 72px clamp(28px, 5vw, 68px) 70px 28px;
+  padding: 5px 42px 48px;
+  text-align: center;
 }
 
 .result-copy h2 {
   margin: 0;
-  font-size: clamp(36px, 4.3vw, 52px);
+  font-size: clamp(36px, 5vw, 46px);
   font-weight: 950;
   letter-spacing: -0.07em;
   line-height: 1.04;
@@ -697,7 +703,7 @@ button {
 .again-button {
   display: block;
   min-width: 205px;
-  margin-top: 27px;
+  margin: 27px auto 0;
   padding: 15px 22px;
   font-size: 15px;
   box-shadow: 0 8px 0 #090a09, 0 15px 25px rgba(31,31,28,0.18);
@@ -728,6 +734,30 @@ button {
 
 body.result-open {
   overflow: hidden;
+}
+
+@media (max-width: 900px) {
+  body {
+    padding: 0;
+    background:
+      radial-gradient(circle at 12% 18%, rgba(255, 201, 40, 0.23), transparent 28rem),
+      radial-gradient(circle at 89% 62%, rgba(255, 101, 54, 0.15), transparent 30rem),
+      linear-gradient(145deg, #fffdf5 0%, #fff5dd 100%);
+  }
+
+  .ambient {
+    display: none;
+  }
+
+  .app-shell {
+    width: min(100%, 820px);
+    min-height: 100vh;
+    min-height: 100dvh;
+    padding: max(20px, env(safe-area-inset-top)) 24px 42px;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+  }
 }
 
 @keyframes number-tick {
@@ -781,6 +811,8 @@ body.result-open {
 @media (max-width: 760px) {
   .app-shell {
     width: min(100% - 28px, 650px);
+    padding-right: 0;
+    padding-left: 0;
   }
 
   .challenge-badge {
@@ -815,7 +847,6 @@ body.result-open {
   }
 
   .result-card {
-    display: block;
     width: min(480px, 100%);
     border-radius: 31px;
   }

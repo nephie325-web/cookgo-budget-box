@@ -1,17 +1,15 @@
 const challengePool = [
-  { amount: 1000, days: 3, weight: 11, message: "アイデア勝負！おいしく賢く食べきろう。" },
-  { amount: 1500, days: 4, weight: 14, message: "作り置きも活用して、4日間を楽しもう！" },
-  { amount: 2000, days: 5, weight: 18, message: "買い物上手になれる5日間チャレンジ！" },
-  { amount: 2500, days: 6, weight: 17, message: "無駄なく使って、6日間を乗り切ろう！" },
-  { amount: 3000, days: 7, weight: 16, message: "一週間、工夫しながら楽しく食べきろう！" },
-  { amount: 3500, days: 7, weight: 10, message: "節約と満足を両立する一週間！" },
-  { amount: 4000, days: 7, weight: 7, message: "ちょっと余裕を持って、一週間を楽しもう。" },
-  { amount: 4500, days: 7, weight: 4, message: "工夫次第で毎日しっかり食べられる！" },
-  { amount: 5000, days: 7, weight: 3, message: "最高予算！おいしい一週間にしよう。" }
+  { amount: 2000, days: 3, weight: 6, message: "短期集中！無駄なく3日間を楽しもう。" },
+  { amount: 2500, days: 4, weight: 9, message: "作り置きも活用して、4日間を楽しもう！" },
+  { amount: 3000, days: 4, weight: 10, message: "買い物上手になれる4日間チャレンジ！" },
+  { amount: 3500, days: 5, weight: 14, message: "工夫しながら、おいしい5日間にしよう。" },
+  { amount: 4000, days: 5, weight: 13, message: "節約と満足を両立する5日間！" },
+  { amount: 4500, days: 6, weight: 15, message: "無駄なく使って、6日間を乗り切ろう！" },
+  { amount: 5000, days: 7, weight: 16, message: "低予算で一週間。腕の見せどころ！" },
+  { amount: 6000, days: 7, weight: 10, message: "工夫しながら、しっかり食べる一週間！" },
+  { amount: 7000, days: 7, weight: 5, message: "少し余裕を持って、おいしい一週間にしよう。" },
+  { amount: 8000, days: 7, weight: 2, message: "最高予算！満足できる一週間にしよう。" }
 ];
-
-const amountSamples = challengePool.map((challenge) => challenge.amount);
-const daySamples = [...new Set(challengePool.map((challenge) => challenge.days))];
 
 const heroAmount = document.querySelector("#heroAmount");
 const heroDays = document.querySelector("#heroDays");
@@ -49,10 +47,9 @@ function animateNumber(element, value) {
 function startIdleRoll() {
   stopIdleRoll();
   rollingTimer = window.setInterval(() => {
-    const amount = amountSamples[Math.floor(Math.random() * amountSamples.length)];
-    const days = daySamples[Math.floor(Math.random() * daySamples.length)];
-    animateNumber(heroAmount, formatAmount(amount));
-    animateNumber(heroDays, days);
+    const challenge = challengePool[Math.floor(Math.random() * challengePool.length)];
+    animateNumber(heroAmount, formatAmount(challenge.amount));
+    animateNumber(heroDays, challenge.days);
   }, 720);
 }
 
