@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#ff6536">
+  <meta name="description" content="CookGoの食費チャレンジ抽選箱。低予算で何日食べられるかを楽しく決めよう。">
+  <title>CookGo 食費チャレンジBOX</title>
+  <link rel="icon" href="assets/cookgo-icon-web.png">
+  <link rel="apple-touch-icon" href="assets/cookgo-icon-web.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="ambient ambient-one" aria-hidden="true"></div>
+  <div class="ambient ambient-two" aria-hidden="true"></div>
+
+  <main class="app-shell">
+    <header class="site-header">
+      <a class="brand" href="./" aria-label="CookGo ホーム">
+        <img src="assets/cookgo-logo.png" alt="CookGo">
+      </a>
+      <div class="header-actions">
+        <span class="challenge-badge">FOOD BUDGET CHALLENGE</span>
+        <button class="sound-button" id="soundButton" type="button" aria-label="サウンドをオフにする" aria-pressed="true">
+          <span aria-hidden="true">♪</span>
+        </button>
+      </div>
+    </header>
+
+    <section class="hero" aria-labelledby="challengeTitle">
+      <p class="eyebrow">今週の節約ミッション</p>
+      <h1 class="challenge-title" id="challengeTitle" aria-live="polite">
+        <span class="rolling-number amount-number" id="heroAmount">3,000</span><span class="unit">円で</span>
+        <span class="rolling-number days-number" id="heroDays">7</span><span class="unit">日間</span>
+        <span class="title-break">食べきる！</span>
+      </h1>
+      <p class="hero-copy">箱をタップして、食費とチャレンジ日数を決めよう。</p>
+    </section>
+
+    <section class="machine-zone" aria-label="抽選箱">
+      <div class="spark spark-left" aria-hidden="true">✦</div>
+      <div class="spark spark-right" aria-hidden="true">✦</div>
+
+      <button class="lottery-machine" id="lotteryMachine" type="button" aria-describedby="machineHint">
+        <span class="machine-handle" aria-hidden="true">
+          <span class="handle-ring"></span>
+          <span class="handle-stem"></span>
+        </span>
+        <span class="machine-lid" aria-hidden="true"></span>
+        <span class="machine-window" aria-hidden="true">
+          <span class="mini-ball ball-a"></span>
+          <span class="mini-ball ball-b"></span>
+          <span class="mini-ball ball-c"></span>
+          <span class="mini-ball ball-d"></span>
+          <span class="mini-ball ball-e"></span>
+          <span class="mini-ball ball-f"></span>
+          <span class="window-shine"></span>
+        </span>
+        <span class="machine-label" aria-hidden="true">
+          <strong>CookGo</strong>
+          <small>BUDGET BOX</small>
+        </span>
+        <span class="machine-slot" aria-hidden="true"></span>
+      </button>
+
+      <p class="machine-hint" id="machineHint">抽選箱をタップ！</p>
+      <button class="draw-button" id="drawButton" type="button">
+        <span class="button-icon" aria-hidden="true">●</span>
+        チャレンジを引く
+      </button>
+      <p class="limit-note">予算上限 5,000円 · 何度でも遊べます</p>
+    </section>
+
+    <section class="how-it-works" aria-labelledby="howTitle">
+      <div>
+        <p class="section-kicker">HOW TO PLAY</p>
+        <h2 id="howTitle">低予算で、長く楽しむ。</h2>
+      </div>
+      <ol>
+        <li><span>01</span>箱をタップ</li>
+        <li><span>02</span>ボールが飛び出す</li>
+        <li><span>03</span>予算と日数に挑戦</li>
+      </ol>
+    </section>
+  </main>
+
+  <div class="result-layer" id="resultLayer" aria-hidden="true">
+    <div class="result-backdrop" data-close-result></div>
+    <section class="result-card" role="dialog" aria-modal="true" aria-labelledby="resultHeading">
+      <button class="close-button" type="button" data-close-result aria-label="結果を閉じる">×</button>
+      <div class="result-rays" aria-hidden="true"></div>
+      <div class="result-confetti" id="resultConfetti" aria-hidden="true"></div>
+      <div class="result-ball-wrap">
+        <div class="result-ball" id="resultBall">
+          <span class="ball-gloss" aria-hidden="true"></span>
+          <span class="ball-brand">CookGo</span>
+          <span class="ball-result-amount"><strong id="resultAmount">3,000</strong>円</span>
+          <span class="ball-divider"></span>
+          <span class="ball-result-days"><strong id="resultDays">7</strong>日間</span>
+        </div>
+      </div>
+      <div class="result-copy">
+        <p class="result-kicker">今回のチャレンジは…</p>
+        <h2 id="resultHeading"><span id="resultTitleAmount">3,000</span>円で<span id="resultTitleDays">7</span>日間！</h2>
+        <p id="resultMessage">工夫しながら、楽しく食べきろう！</p>
+        <p class="daily-budget">1日あたり約 <strong id="dailyBudget">429</strong>円</p>
+        <button class="again-button" id="againButton" type="button">もう一度引く</button>
+      </div>
+    </section>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
